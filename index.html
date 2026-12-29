@@ -387,7 +387,7 @@ function lui1(){if(vao&&vao.ve)return;if(TT.can){luot++;hetVao();dongCan();moTan
 let khung=null,khungSan=null,khungOk=false,luot=0,choPhong=null;
 function napCan(){if(khung)return khungSan;let ok;khungSan=new Promise(r=>ok=r);addEventListener('message',e=>{if(!khung||e.source!==khung.contentWindow||!e.data||e.data.rd!==1)return;if(e.data.goc){if(choGoc&&choGoc.k===e.data.goc){choGoc.ok(e.data);choGoc=null}return}if(e.data.ra)return raTang(e.data);if(e.data.san){khungOk=true;ok()}if(e.data.xong&&choPhong&&choPhong.k===e.data.xong){choPhong.ok();choPhong=null}});
  khung=document.createElement('iframe');khung.title='Kịch bản chiếu sáng của căn hộ';khung.setAttribute('sandbox','allow-scripts');khung.src=encodeURI(TRANG_CAN);$('can').prepend(khung);return khungSan}
-function goiPhong(k){return napCan().then(()=>new Promise(ok=>{choPhong={k,ok};khung.contentWindow.postMessage({rd:1,phong:k},'*');setTimeout(ok,2500)}))}
+function goiPhong(k){return napCan().then(()=>new Promise(ok=>{choPhong={k,ok};khung.contentWindow.postMessage({rd:1,phong:k},'*');setTimeout(ok,30000)}))}
 function moCan(){$('cho').hidden=true;$('can').classList.add('mo');$('can').inert=false;khung.focus({preventScroll:true})}
 function dongCan(){$('cho').hidden=true;$('can').classList.remove('mo');$('can').inert=true}
 $('ve').onclick=()=>{if(!TT.can&&!vao)veDau()};
