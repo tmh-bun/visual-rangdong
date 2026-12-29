@@ -174,7 +174,7 @@ const L=[
 {id:'frames',n:'Khung sáng hành lang',p:'Gợi ý LD01.BLE.RGBCW, 15W/5m',m:2700,g0:3000,c:Y,d:'M12 180h59',b:[18,180]},
 {id:'hall',n:'Đèn âm trần hành lang',p:'Gợi ý AT20.BLE 7W, góc 110°',m:3000,g0:3000,c:P,d:ell(26,97,30,112),f:1,b:[56,140]},
 {id:'art',n:'Rọi tranh cuối hành lang',p:'Gợi ý AT39.BLE 12W, góc 24°',m:2700,g0:3000,c:R,d:'M16 87h46',b:[39,87]}];
-const PRE=[['Tắt hết',{}],['Xem tivi',{sofa:62,tv:100},2700],['Trò chuyện',{sofa:100,table:100,statue:100,art:100},2700],['Thư giãn',{table:100},2700],['Đón khách',{cove:100,track:70,tv:100,hall:100,art:100},4000],['Bật tất cả',Object.fromEntries(L.map(l=>[l.id,100])),4000]];
+const PRE=[['Tắt hết',{}],['Xem tivi',{sofa:62,tv:100},2700],['Trò chuyện',{sofa:100,table:100,statue:100,art:100},2700],['Thư giãn',{table:100,frames:100},2700],['Đón khách',{cove:100,track:70,tv:100,hall:100,art:100},4000],['Bật tất cả',Object.fromEntries(L.map(l=>[l.id,100])),4000]];
 return{key:'khach',g:'rk',r:6,min:10,first:1,kt:2700,BG:1,b2:1,IMG,GAIN,BASE,W,H,L,PRE,alt:'Phối cảnh phòng khách theo các lớp đèn đang bật'}})();
 const NGU=(()=>{const IMG={"wardrobe": "d/d0fa5edccf16.webp", "foot": "d/fa93e0944f97.webp", "art": "d/a864a6676691.webp", "desk": "d/ca04f812aacd.webp", "read": "d/84a5f811a920.webp", "niche": "d/552e2a517bea.webp", "tv": "d/290b4b9c522f.webp", "head": "d/101b33e5fa57.webp", "bed": "d/d40026aa00e1.webp", "curtain": "d/c0a9c95e8971.webp"},GAIN=[1.407, 1.6, 0.943, 1.6, 1.0, 1.6, 1.6, 0.873, 1.6, 1.6],BASE="d/aa6c1f15221b.webp",W=1400,H=947,BG=8;IMG.shelf="d/dbf706fb25cc.webp";GAIN.push(1.6);IMG.tv="d/e2a70d9ec551.webp";GAIN[6]=1.6;const mm=.05,cir=(x,y)=>ell(x*mm-6.5,y*mm-6.5,13,13);
 const L=[
