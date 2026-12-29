@@ -450,9 +450,9 @@ async function phan(m,nua){const a=await Promise.all([...m.lm,m.cb,...(m.pic?[m.
  q.tO=tx(14,T2,gl.NEAREST,gl.NEAREST);gl.texImage2D(T2,0,gl.RGBA32F,2048,oh,0,gl.RGBA,gl.FLOAT,od);
  q.tM=tx(12,T2,gl.LINEAR,gl.LINEAR);gl.texImage2D(T2,0,IFm,q.w,q.h,0,gl.RGBA,TY,null);q.fL=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,q.fL);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,T2,q.tM,0);
  q.cT=tx(12,gl.TEXTURE_CUBE_MAP,gl.LINEAR_MIPMAP_LINEAR,gl.LINEAR);for(let f=0;f<6;f++)gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X+f,0,IFm,m.cn||128,m.cn||128,0,gl.RGBA,TY,null);q.fC=gl.createFramebuffer();own.push(()=>{gl.deleteFramebuffer(q.fL);gl.deleteFramebuffer(q.fC)});return q}
-async function lay_(k,lay,giu){if(kho[k])return kho[k];const q=await phan(lay(k),nha&&!giu);if(giu)kho[k]=q;return q}
-const don=giu=>{if(!giu)for(const q of PS)bo(q);PS=[]};
-async function nap(k,lay,giu){const my=++tk;ready=false;don(giu);nha=null;const q=await lay_(k,lay,giu);if(my!==tk){if(!giu)bo(q);return false}PS=[q];q.T=ID;M=q.M;return ready=true}
+async function lay_(k,lay,giu){if(giu===2&&!nha)return phan(lay(k),false);if(kho[k])return kho[k];const q=await phan(lay(k),nha&&giu!==true);if(giu)kho[k]=q;return q}
+const roi=q=>!Object.values(kho).includes(q),don=()=>{for(const q of PS)if(roi(q))bo(q);PS=[]};
+async function nap(k,lay,giu){const my=++tk;ready=false;don(giu);nha=null;const q=await lay_(k,lay,giu);if(my!==tk){if(roi(q))bo(q);return false}PS=[q];q.T=ID;M=q.M;return ready=true}
 async function napNha(H,lay,giu){const my=++tk;ready=false;don(giu);nha=H;const L=[];for(const r of H.phong){const q=await lay_(r.k,lay,giu);L.push(q);if(my!==tk){if(!giu)L.forEach(bo);return false}}
  H.phong.forEach((r,i)=>L[i].T=r);PS=L;M=H.M;return ready=true}
 const pV=prog('uniform mat4 mv;uniform vec3 a,b;out vec3 n;void main(){int f=gl_VertexID/6,v=gl_VertexID%6;vec2 q=vec2[6](vec2(0.,0.),vec2(1.,0.),vec2(1.,1.),vec2(0.,0.),vec2(1.,1.),vec2(0.,1.))[v];float s=float(f%2);vec3 p=f<2?vec3(s,q):f<4?vec3(q.x,s,q.y):vec3(q,s);n=(f<2?vec3(1.,0.,0.):f<4?vec3(0.,1.,0.):vec3(0.,0.,1.))*(s*2.-1.);gl_Position=mv*vec4(mix(a,b,p),1.);}',
@@ -508,7 +508,7 @@ function f3(now){D3.raf=0;if(!D3.on)return;clearTimeout(mT);
 const S_gan=()=>{const n=D3.q&&A!==NHA&&D3.q.n;D3.s.gan=n?.03+(n-.03)*(1-(D3.di||0)):0};
 const go3=()=>{if(D3.on&&!D3.raf)D3.raf=requestAnimationFrame(f3)};
 const light3=()=>{if(D3.on){if(!D3.tw)lit();go3()}};
-const MH={"m-khach": "d/m-khach-3b33a12a.json", "m-bep": "d/m-bep-2e68536b.json", "m-ngu": "d/m-ngu-4031e036.json", "m-wc": "d/m-wc-b586e67e.json", "m-lam": "d/m-lam-c660828c.json", "m-logia": "d/m-logia-8985d40e.json"},duMH=()=>Object.keys(MH).every(i=>$(i)),co3=()=>(A===NHA?duMH():!!$('m-'+A.key))&&D3.s!==false,doc=k=>Object.assign(JSON.parse($('m-'+k).textContent),{vu:VUNGS[k]}),GIU=!matchMedia('(max-width:760px),(pointer:coarse)').matches;
+const MH={"m-khach": "d/m-khach-3b33a12a.json", "m-bep": "d/m-bep-2e68536b.json", "m-ngu": "d/m-ngu-4031e036.json", "m-wc": "d/m-wc-b586e67e.json", "m-lam": "d/m-lam-c660828c.json", "m-logia": "d/m-logia-8985d40e.json"},duMH=()=>Object.keys(MH).every(i=>$(i)),co3=()=>(A===NHA?duMH():!!$('m-'+A.key))&&D3.s!==false,doc=k=>Object.assign(JSON.parse($('m-'+k).textContent),{vu:VUNGS[k]}),GIU=!matchMedia('(max-width:760px),(pointer:coarse)').matches||((navigator.deviceMemory||4)>=3?2:false);
 async function nap3(){const k=A.key;if(!co3()||D3.key===k)return;if(D3.s===null){D3.s=location.hash==='#2d'?false:Xem3D(C3)||false;if(!D3.s)return zap()}D3.key=k;D3.ok=false;try{if(await(k==='nha'?D3.s.napNha(NHA3,doc,GIU):D3.s.nap(k,doc,GIU))&&D3.key===k){D3.ok=true;if(k==='nha')D3.nhaSan=GIU;if(D3.cho&&A.key===k){D3.cho=false;on3()}else if(A.key===k&&A!==NHA){size3();lit();D3.s.cam=cam0(D3.s.M.CAM[Math.max(0,A.vs.indexOf(A.v))]);D3.s.ngay=true;D3.s.draw(exc)}}}catch(e){console.error(e);D3.key=null}}
 const PH=$('phu');let phA=null,phT=0;
 function phu(ms){if(calm)return;const c=D3.on&&D3.s?C3:A===NHA?$('p-nha'):A.v.cv;if(c===C3){D3.s.draw(D3.vex||exc)}else if(A!==NHA){if(!A.v.pics.length)return;A.v.draw()}const w=c.naturalWidth||c.width,h=c.naturalHeight||c.height;if(!w)return;

@@ -351,7 +351,7 @@ CAN3.huong=1;
 
 const $=i=>document.getElementById(i),TRANG_CAN='kich-ban.html',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TT={k:0,toa:null,tang:0,can:0};let bay=null,chayT=0;
-const GOC0=()=>{const doc=innerWidth/innerHeight;return{y:.0,p:.90,d:doc<1?2250:doc<1.4?1640:1330,t:[4,0,34]}};
+const GOC0=()=>{const doc=innerWidth/innerHeight;return{y:.0,p:doc<.75?1.0:.90,d:doc<.75?Math.min(3300,1560/doc):doc<1?2250:doc<1.4?1640:1330,t:[4,0,34]}};
 const tangY=k=>H1+(k-2)*HT;
 function bayToi(o,ms=1500){const a={y:V.y,p:V.p,d:V.d,t:V.t.slice(),lx:V.lx,ly:V.ly,f:V.f};V.khop=0;let y=o.y??V.y;while(y-a.y>Math.PI)y-=2*Math.PI;while(y-a.y<-Math.PI)y+=2*Math.PI;bay={a,b:{y,p:o.p??V.p,d:o.d??V.d,t:o.t||V.t.slice()},u:0,ms:calm?1:ms,xong:o.xong}}
 function buocBay(dt){if(!bay)return;const u=bay.u=Math.min(1,bay.u+Math.min(60,dt)/bay.ms),e=u*u*u*(u*(6*u-15)+10),{a,b}=bay,L=(x,y)=>x+(y-x)*e;V.y=L(a.y,b.y);V.p=L(a.p,b.p);V.d=Math.exp(L(Math.log(a.d),Math.log(b.d)));V.t=a.t.map((v,i)=>L(v,b.t[i]));V.lx=a.lx*(1-e);V.ly=a.ly*(1-e);V.f=L(a.f,.62);if(u===1){const x=bay.xong;bay=null;x&&x()}}
@@ -406,7 +406,7 @@ function tro(px,py){const g=$('mach');RE.g=0;cv.style.cursor='';let chu='';if(TT
  g.hidden=!chu;if(chu){g.textContent=chu;g.style.transform=`translate(${px+16}px,${py-14}px)`}}
 function bam(px,py){if(TT.can||vao)return;const q=doCan(px,py);if(q)return toiCan(q.so,q.ph);const m=doToa(px,py);if(m)moTang(m.t,tangTai(m.t,m.y),TT.toa?700:1500)}
 const NG=new Map;let kc=null;const oMep=x=>!TT.tang&&(x<innerWidth*.15||x>innerWidth*.85);
-const gioi=()=>{V.p=Math.max(.10,Math.min(1.50,V.p));V.d=Math.max(TT.tang?16:60,Math.min(2300,V.d));V.t[0]=Math.max(-760,Math.min(760,V.t[0]));V.t[2]=Math.max(-470,Math.min(470,V.t[2]))};
+const gioi=()=>{V.p=Math.max(.10,Math.min(1.50,V.p));V.d=Math.max(TT.tang?16:60,Math.min(Math.max(2300,GOC0().d),V.d));V.t[0]=Math.max(-760,Math.min(760,V.t[0]));V.t[2]=Math.max(-470,Math.min(470,V.t[2]))};
 const dich=(dx,dy)=>{const k=V.d*2*Math.tan(V.f/2)/cv.clientHeight,c=Math.cos(V.y),s=Math.sin(V.y),f=1/Math.max(.35,Math.sin(V.p));V.t[0]-=(dx*c+dy*s*f)*k;V.t[2]-=(-dx*s+dy*c*f)*k};
 const bat=e=>{try{cv.setPointerCapture(e.pointerId)}catch{}},LOP_N=$('nhan'),nghe=(k,f,o)=>{for(const x of [cv,LOP_N])x.addEventListener(k,f,o)};
 nghe('pointerdown',e=>{const nh=e.currentTarget===LOP_N;kieuTro=e.pointerType;if(!nh)dongTen();if(!nh||NG.size)bat(e);if(TT.can||vao)return;NG.set(e.pointerId,[e.clientX,e.clientY]);if(NG.size===1)kc={x:e.clientX,y:e.clientY,b:e.button,di:0,nh,mep:oMep(e.clientX)};else{const [a,b]=[...NG.values()];kc={hai:Math.hypot(a[0]-b[0],a[1]-b[1]),goc:Math.atan2(b[1]-a[1],b[0]-a[0]),g:[(a[0]+b[0])/2,(a[1]+b[1])/2],di:1}}});
