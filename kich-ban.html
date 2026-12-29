@@ -271,7 +271,7 @@ function banDo(k){const b=xep(k);document.body.dataset.bd=k;for(const r of ALL)$
  const f=t=>{if(bd!==me)return;t0=t0||t;const u=Math.min(1,(t-t0)/650),e=u<.5?4*u*u*u:1-(2-2*u)**3/2;me.v=a.map((v,i)=>v+(b[i]-v)*e);veBD(me.v);u<1?bdR=requestAnimationFrame(f):het()};bdR=requestAnimationFrame(f)}
 function lay(){if(!document.body.dataset.act)return;banDo(A.key);if(bd)veBD(bd.v)}
 addEventListener('resize',()=>bd&&veBD(bd.v));
-const CO_BANG={khach:['Xem tivi','Trò chuyện','Đón khách','Thư giãn'],bep:['Nấu ăn','Bữa sáng','Ăn tối','Quây quần'],ngu:['Dậy đêm','Đọc sách','Xem tivi','Trước khi ngủ'],lam:['Làm việc','Tiếp khách','Đọc sách','Thư giãn']};
+const CO_BANG={khach:['Xem tivi','Đón khách','Trò chuyện','Thư giãn'],bep:['Nấu ăn','Bữa sáng','Ăn tối','Quây quần'],ngu:['Dậy đêm','Đọc sách','Xem tivi','Trước khi ngủ'],lam:['Làm việc','Tiếp khách','Đọc sách','Thư giãn']};
 function bangDK(P){const co=CO_BANG[A.key];document.body.dataset.bang=+!!co;if(!co)return'';const n=P.length-1,nut=i=>`<button id="p${i}" data-i="${i}"><span>${P[i][0]}</span><i></i></button>`,K=co.map(v=>P.findIndex(q=>q[0]===v)).filter(i=>i>0),h=Math.ceil(K.length/2);return`<div>${K.slice(0,h).map(nut).join('')}</div><div class="giua">${nut(n)}<em aria-hidden="true">Ralli</em>${nut(0)}</div><div>${K.slice(h).map(nut).join('')}</div>`}
 const MEO={khach:[
 {t:'Xem tivi',s:'Bật đèn rọi thẳng từ trần khi xem tivi. Ánh đèn dễ phản chiếu lên màn hình, gây lóa và nhức mắt.',d:'Tắt đèn rọi, dùng ánh sáng hắt sau tivi, dưới kệ và khe trần. Nền quanh màn hình sáng dịu, mắt đỡ mỏi.',S:[{track:100,sofa:100,table:100},4000],D:[{tv:100,shelf:100,cove:40},4000]},
